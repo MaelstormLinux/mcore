@@ -1,25 +1,25 @@
 <!-- cargo-rdme start -->
 
-# Maemstorm Core (mcore)
+# Maelstorm Core (mcore)
 
-[![Crates.io](https://img.shields.io/crates/v/mcore.svg)](https://crates.io/crates/mcore)
-[![Documentation](https://docs.rs/mcore/badge.svg)](https://docs.rs/mcore)
-[![License](https://img.shields.io/crates/l/mcore.svg)](https://github.com/maelstorm/mcore/blob/main/LICENSE)
-[![Rust](https://img.shields.io/badge/rust-2024-orange.svg)](https://www.rust-lang.org)
-[![Build Status](https://github.com/maelstorm/mcore/workflows/CI/badge.svg)](https://github.com/maelstorm/mcore/actions)
-[![Coverage](https://img.shields.io/codecov/c/github/maelstorm/mcore)](https://codecov.io/gh/maelstorm/mcore)
-[![Dependency Status](https://deps.rs/repo/github/maelstorm/mcore/status.svg)](https://deps.rs/repo/github/maelstorm/mcore)
-[![MSRV](https://img.shields.io/badge/MSRV-1.85.0-blue.svg)](https://github.com/maelstorm/mcore/blob/main/rust-toolchain.toml)
+[![Crates.io](https://img.shields.io/crates/v/mcore?style=flat&color=1e1e1e&logo=rust&logoColor=white)](https://crates.io/crates/mcore)
+[![Documentation](https://img.shields.io/docs.rs/mcore?style=flat&color=1e1e1e&logo=rust&logoColor=white)](https://docs.rs/mcore)
+[![License](https://img.shields.io/crates/l/mcore?style=flat&color=1e1e1e&logo=opensourceinitiative&logoColor=white)](https://github.com/MaelstormLinux/mcore/blob/main/LICENSE)
+[![Rust](https://img.shields.io/badge/rust-2024-1e1e1e?style=flat&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/MaelstormLinux/mcore/CI.yml?branch=main&style=flat&color=1e1e1e&logo=githubactions&logoColor=white)](https://github.com/MaelstormLinux/mcore/actions)
+[![Coverage](https://img.shields.io/codecov/c/github/MaelstormLinux/mcore?style=flat&color=1e1e1e&logo=codecov&logoColor=white)](https://codecov.io/gh/MaelstormLinux/mcore)
+[![Dependency Status](https://img.shields.io/deps.rs/repo/github/MaelstormLinux/mcore?style=flat&color=1e1e1e&logo=rust&logoColor=white)](https://deps.rs/repo/github/MaelstormLinux/mcore)
+[![MSRV](https://img.shields.io/badge/MSRV-1.85.0-1e1e1e?style=flat&logo=rust&logoColor=white)](https://github.com/MaelstormLinux/mcore/blob/main/rust-toolchain.toml)
 
-[![API Documentation](https://docs.rs/mcore/badge.svg)](https://docs.rs/mcore)
-[![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-orange)](https://github.com/maelstorm/mcore/blob/main/CHANGELOG.md)
-[![Contributing](https://img.shields.io/badge/contributing-guide-purple)](https://github.com/maelstorm/mcore/blob/main/CONTRIBUTING.md)
+[![API Documentation](https://img.shields.io/docs.rs/mcore?style=flat&color=1e1e1e&logo=rust&logoColor=white)](https://docs.rs/mcore)
+[![Changelog](https://img.shields.io/badge/changelog-CHANGELOG.md-1e1e1e?style=flat&logo=git&logoColor=white)](https://github.com/MaelstormLinux/mcore/blob/main/CHANGELOG.md)
+[![Contributing](https://img.shields.io/badge/contributing-guide-1e1e1e?style=flat&logo=github&logoColor=white)](https://github.com/MaelstormLinux/mcore/blob/main/CONTRIBUTING.md)
 
 ---
 
-**Maemstorm Core** (`mcore`) is the **foundational shared Rust library** for the [Maemstorm](https://github.com/maelstorm) intelligence ecosystem — an independent, open-source Linux distribution focused on professional OSINT, digital investigations, intelligence analysis, and evidence management.
+**Maelstorm Core** (`mcore`) is the **foundational shared Rust library** for the [Maelstorm](https://github.com/MaelstormLinux) intelligence ecosystem — an independent, open-source **Arch-based** Linux distribution focused on professional OSINT, digital investigations, intelligence analysis, and evidence management.
 
-It provides **common data structures, identifiers, provenance tracking, evidence integrity primitives, serialization, and validation utilities** used by all Maemstorm utilities.
+It provides **common data structures, identifiers, provenance tracking, evidence integrity primitives, serialization, and validation utilities** used by all Maelstorm utilities.
 
 ## Why mcore?
 
@@ -31,7 +31,7 @@ Building professional intelligence tools requires a solid foundation that handle
 - **Schema evolution without breaking** — Explicit SemVer with compatibility checks means utilities can evolve independently.
 - **Zero runtime dependencies** — No database, no GUI, no networking. Pure Rust data structures that work anywhere.
 
-## The Maemstorm Ecosystem
+## The Maelstorm Ecosystem
 
 | Utility | Purpose | Status |
 |---------|---------|--------|
@@ -224,7 +224,7 @@ mcore/
 4. **No app logic** — Domain models only, no business logic
 5. **Stable interfaces** — Semantic versioning for all public APIs
 6. **No global state** — Thread-safe, stateless design
-7. **Reusable outside Maemstorm** — General-purpose intelligence primitives
+7. **Reusable outside Maelstorm** — General-purpose intelligence primitives
 
 ## Documentation
 
@@ -276,19 +276,19 @@ See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Support
 
-- [GitHub Issues](https://github.com/maelstorm/mcore/issues)
-- [GitHub Discussions](https://github.com/maelstorm/mcore/discussions)
+- [GitHub Issues](https://github.com/MaelstormLinux/mcore/issues)
+- [GitHub Discussions](https://github.com/MaelstormLinux/mcore/discussions)
 
 ## Related Projects
 
-- [mstore](https://github.com/maelstorm/mstore) — Persistence layer
-- [mconfig](https://github.com/maelstorm/mconfig) — Configuration management
-- [mlog](https://github.com/maelstorm/mlog) — Logging infrastructure
-- [mapi](https://github.com/maelstorm/mapi) — External interfaces
+- [mstore](https://github.com/MaelstormLinux/mstore) — Persistence layer
+- [mconfig](https://github.com/MaelstormLinux/mconfig) — Configuration management
+- [mlog](https://github.com/MaelstormLinux/mlog) — Logging infrastructure
+- [mapi](https://github.com/MaelstormLinux/mapi) — External interfaces
 
 ---
 
-*Part of the [Maemstorm](https://github.com/maelstorm) intelligence ecosystem.*
+*Part of the [Maelstorm](https://github.com/MaelstormLinux) intelligence ecosystem.*
 
 <!-- cargo-rdme end -->#   m c o r e  
  #   m c o r e  
