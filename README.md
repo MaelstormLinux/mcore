@@ -290,6 +290,4 @@ See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 *Part of the [Maelstorm](https://github.com/MaelstormLinux) intelligence ecosystem.*
 
-<!-- cargo-rdme end -->#   m c o r e  
- #   m c o r e  
- 
+<!-- cargo-rdme end -->#
