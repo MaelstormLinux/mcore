@@ -304,11 +304,20 @@ mod tests {
 
     #[test]
     fn test_confidence_level_midpoint() {
-        assert_eq!(ConfidenceLevel::VeryLow.midpoint_score(), 0.1);
-        assert_eq!(ConfidenceLevel::Low.midpoint_score(), 0.3);
-        assert_eq!(ConfidenceLevel::Medium.midpoint_score(), 0.5);
-        assert_eq!(ConfidenceLevel::High.midpoint_score(), 0.7);
-        assert_eq!(ConfidenceLevel::VeryHigh.midpoint_score(), 0.9);
+        for (level, expected) in [
+            (ConfidenceLevel::VeryLow, 0.1),
+            (ConfidenceLevel::Low, 0.3),
+            (ConfidenceLevel::Medium, 0.5),
+            (ConfidenceLevel::High, 0.7),
+            (ConfidenceLevel::VeryHigh, 0.9),
+        ] {
+            assert!(
+                (level.midpoint_score() - expected).abs() < 1e-9,
+                "midpoint for {:?} was {}",
+                level,
+                level.midpoint_score()
+            );
+        }
     }
 
     #[test]

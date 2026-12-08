@@ -343,7 +343,7 @@ mod tests {
     use super::*;
     use crate::intelligence::entity::{Entity, EntityType};
     use crate::provenance::source::{Source, SourceType};
-    use crate::types::identifiers::{EntityId, SourceId};
+    use crate::types::identifiers::EntityId;
     use crate::types::timestamps::Timestamp;
 
     #[test]

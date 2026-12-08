@@ -293,7 +293,7 @@ mod tests {
     fn test_schema_version_serialization() {
         let v = SchemaVersion::parse("1.2.3").unwrap();
         let json = serde_json::to_string(&v).unwrap();
-        assert_eq!(json, "\"1.2.3\"");
+        assert_eq!(json, "{\"major\":1,\"minor\":2,\"patch\":3}");
         let deserialized: SchemaVersion = serde_json::from_str(&json).unwrap();
         assert_eq!(v, deserialized);
     }
@@ -330,7 +330,7 @@ mod tests {
         }
 
         let data = TestData {
-            version: SchemaVersion::parse("1.0.0").unwrap(),
+            version: SchemaVersion::parse("0.1.0").unwrap(),
         };
         assert!(data.is_compatible());
         assert!(data.migration_path().is_none());

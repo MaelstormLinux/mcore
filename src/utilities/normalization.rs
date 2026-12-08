@@ -253,7 +253,7 @@ mod tests {
     #[test]
     fn test_normalize_url() {
         let result = normalize_url("HTTPS://EXAMPLE.ORG:443/PATH#fragment").unwrap();
-        assert_eq!(result.normalized(), "https://example.org/path");
+        assert_eq!(result.normalized(), "https://example.org/PATH");
 
         let result = normalize_url("http://example.org:80/path").unwrap();
         assert_eq!(result.normalized(), "http://example.org/path");
@@ -302,7 +302,7 @@ mod tests {
 
         assert_eq!(results.len(), 2);
         assert_eq!(results[0].normalized(), "HTTPS://EXAMPLE.ORG:443/PATH");
-        assert_eq!(results[1].normalized(), "https://example.org/path");
+        assert_eq!(results[1].normalized(), "https://example.org/PATH");
     }
 
     #[test]

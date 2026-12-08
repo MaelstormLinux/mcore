@@ -451,6 +451,7 @@ impl RelationshipBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::intelligence::attribute::AttributeValue;
     use crate::types::identifiers::{EntityId, ObservationId, SourceId};
     use std::str::FromStr;
 
@@ -639,13 +640,13 @@ mod tests {
     #[test]
     fn test_relationship_type_from_str() {
         assert_eq!(
-            RelationshipType::from("resolves_to").unwrap(),
+            RelationshipType::from_str("resolves_to").unwrap(),
             RelationshipType::ResolvesTo
         );
         assert_eq!(
-            RelationshipType::from("works_for").unwrap(),
+            RelationshipType::from_str("works_for").unwrap(),
             RelationshipType::WorksFor
         );
-        assert!(RelationshipType::from("unknown").is_err());
+        assert!(RelationshipType::from_str("unknown").is_err());
     }
 }

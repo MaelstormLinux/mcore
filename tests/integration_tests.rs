@@ -3,13 +3,13 @@
 //! Tests demonstrating multiple utilities sharing the same data models.
 
 use mcore::{
-    Attribute, AttributeValue, Collection, CollectionBuilder, CollectionMethod, Confidence,
-    ConfidenceBuilder, ConfidenceLevel, Entity, EntityBuilder, EntityType, EvidenceBuilder,
-    EvidenceReference, EvidenceType, HashAlgorithm, Identifier, IntegrityHash, Observation,
-    ObservationBuilder, ObservationType, Relationship, RelationshipBuilder, RelationshipType,
-    SchemaVersion, Source, SourceBuilder, SourceType, Timestamp, normalize_domain, normalize_email,
-    normalize_string, validate_entity, validate_identifier, validate_source, validate_url,
+    Attribute, AttributeValue, Collection, CollectionMethod, Confidence, ConfidenceLevel, Entity, EntityId, EntityType,
+    EvidenceId, EvidenceReference, EvidenceType, HashAlgorithm, IntegrityHash, InvestigationId,
+    Observation, ObservationId, ObservationType, Relationship, RelationshipId, RelationshipType, SchemaVersion, Source, SourceId,
+    SourceType, Timestamp, normalize_domain, normalize_email, validate_entity,
+    validate_identifier, validate_source, validate_url,
 };
+use std::io::Write;
 
 #[test]
 fn test_full_intelligence_workflow() {
@@ -27,7 +27,7 @@ fn test_full_intelligence_workflow() {
     let entity = Entity::builder()
         .entity_type(EntityType::Domain)
         .name("example.org")
-        .source(source.id())
+        .source(*source.id())
         .attribute(Attribute::new(
             "registrar",
             AttributeValue::String("Example Registrar".to_string()),
@@ -42,13 +42,14 @@ fn test_full_intelligence_workflow() {
     // Create an observation
     let observation = Observation::builder()
         .observation_type(ObservationType::DnsResolution)
-        .subject_entity_id(entity.id())
+        .subject_entity_id(*entity.id())
         .observed_value(serde_json::json!({
             "record_type": "A",
             "value": "192.0.2.1",
             "ttl": 300
         }))
-        .source_id(source.id())
+        .unwrap()
+        .source_id(*source.id())
         .confidence(
             Confidence::builder()
                 .level(ConfidenceLevel::High)
@@ -63,7 +64,7 @@ fn test_full_intelligence_workflow() {
     // Create a collection record
     let collection = Collection::builder()
         .method(CollectionMethod::ApiQuery)
-        .source_id(source.id())
+        .source_id(*source.id())
         .collector("dns_collector")
         .collector_version("1.0.0")
         .parameter("query_type", AttributeValue::String("A".to_string()))
@@ -109,7 +110,7 @@ fn test_evidence_integrity_workflow() {
         .original_filename("evidence.txt")
         .size_bytes(temp_file.as_file().metadata().unwrap().len())
         .integrity_hash(hash)
-        .source_id(source.id())
+        .source_id(*source.id())
         .storage_path(temp_file.path().to_path_buf())
         .build()
         .unwrap();
@@ -125,7 +126,7 @@ fn test_evidence_integrity_workflow() {
         .original_filename("evidence.txt")
         .size_bytes(temp_file.as_file().metadata().unwrap().len())
         .integrity_hash(wrong_hash)
-        .source_id(source.id())
+        .source_id(*source.id())
         .build()
         .unwrap();
 
@@ -155,27 +156,27 @@ fn test_cross_utility_data_sharing() {
 
     let relationship = Relationship::builder()
         .relationship_type(RelationshipType::ResolvesTo)
-        .source_entity_id(mint_entity.id())
-        .target_entity_id(dart_entity.id())
+        .source_entity_id(*mint_entity.id())
+        .target_entity_id(*dart_entity.id())
         .build()
         .unwrap();
 
     // Simulate echo (entity correlation) creating an observation linking both
+    let echo_source = Source::builder()
+        .source_type(SourceType::Tool)
+        .name("echo_correlator")
+        .build()
+        .unwrap();
+
     let echo_observation = Observation::builder()
         .observation_type(ObservationType::DnsResolution)
-        .subject_entity_id(mint_entity.id())
+        .subject_entity_id(*mint_entity.id())
         .observed_value(serde_json::json!({
             "resolved_to": dart_entity.id().to_string(),
             "record_type": "A"
         }))
-        .source_id(
-            Source::builder()
-                .source_type(SourceType::Tool)
-                .name("echo_correlator")
-                .build()
-                .unwrap()
-                .id(),
-        )
+        .unwrap()
+        .source_id(*echo_source.id())
         .build()
         .unwrap();
 
@@ -209,7 +210,7 @@ fn test_provenance_chain() {
     // Collection from original source
     let collection = Collection::builder()
         .method(CollectionMethod::WebScraping)
-        .source_id(original_source.id())
+        .source_id(*original_source.id())
         .collector("web_scraper_v1")
         .build()
         .unwrap();
@@ -218,16 +219,17 @@ fn test_provenance_chain() {
     let entity = Entity::builder()
         .entity_type(EntityType::Person)
         .name("John Doe")
-        .source(original_source.id())
+        .source(*original_source.id())
         .build()
         .unwrap();
 
     // Observation about the entity
     let observation = Observation::builder()
         .observation_type(ObservationType::HumanAssessment)
-        .subject_entity_id(entity.id())
+        .subject_entity_id(*entity.id())
         .observed_value(serde_json::json!({"role": "CEO"}))
-        .source_id(original_source.id())
+        .unwrap()
+        .source_id(*original_source.id())
         .build()
         .unwrap();
 
@@ -240,7 +242,7 @@ fn test_provenance_chain() {
         .unwrap();
 
     // Verify provenance chain
-    assert_eq!(entity.source_ids()[0], original_source.id());
+    assert_eq!(entity.source_ids()[0], *original_source.id());
     assert_eq!(collection.source_id(), original_source.id());
     assert_eq!(observation.source_id(), original_source.id());
     assert_eq!(confidence.level(), ConfidenceLevel::Medium);
@@ -328,8 +330,8 @@ fn test_serialization_format_consistency() {
     assert!(value["created_at"].is_string());
     assert!(value["updated_at"].is_string());
 
-    // Check schema_version is string
-    assert!(value["schema_version"].is_string());
+    // Check schema_version is an object (major/minor/patch)
+    assert!(value["schema_version"].is_object());
 }
 
 #[test]
@@ -337,7 +339,7 @@ fn test_confidence_assessment_workflow() {
     // High confidence from multiple sources
     let high_conf = Confidence::builder()
         .level(ConfidenceLevel::High)
-        .score(0.85)
+        .score(0.75)
         .rationale("Confirmed by 3 independent sources")
         .assessor("correlation_engine")
         .build()
@@ -416,7 +418,7 @@ fn test_attribute_value_types() {
             "array_attr",
             AttributeValue::Array(vec![AttributeValue::Integer(1), AttributeValue::Integer(2)]),
         ),
-        Attribute::new("null_attr", AttributeValue::Null()),
+        Attribute::new("null_attr", AttributeValue::Null),
     ];
 
     for attr in &attrs {

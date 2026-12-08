@@ -369,7 +369,7 @@ mod tests {
     #[test]
     fn test_evidence_builder() {
         let source_id = SourceId::new();
-        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64));
+        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64)).unwrap();
 
         let evidence = EvidenceReference::builder()
             .evidence_type(EvidenceType::File)
@@ -391,12 +391,12 @@ mod tests {
     #[test]
     fn test_evidence_builder_missing_fields() {
         let source_id = SourceId::new();
-        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64));
+        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64)).unwrap();
 
         let result = EvidenceReference::builder()
             .original_filename("test.txt")
             .size_bytes(1024)
-            .integrity_hash(hash)
+            .integrity_hash(hash.clone())
             .source_id(source_id)
             .build();
         assert!(result.is_err());
@@ -404,7 +404,7 @@ mod tests {
         let result = EvidenceReference::builder()
             .evidence_type(EvidenceType::File)
             .size_bytes(1024)
-            .integrity_hash(hash)
+            .integrity_hash(hash.clone())
             .source_id(source_id)
             .build();
         assert!(result.is_err());
@@ -413,13 +413,13 @@ mod tests {
     #[test]
     fn test_evidence_custom_type_required() {
         let source_id = SourceId::new();
-        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64));
+        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64)).unwrap();
 
         let result = EvidenceReference::builder()
             .evidence_type(EvidenceType::Custom)
             .original_filename("test.txt")
             .size_bytes(1024)
-            .integrity_hash(hash)
+            .integrity_hash(hash.clone())
             .source_id(source_id)
             .build();
         assert!(result.is_err());
@@ -428,7 +428,7 @@ mod tests {
             .evidence_type(EvidenceType::Custom)
             .original_filename("test.txt")
             .size_bytes(1024)
-            .integrity_hash(hash)
+            .integrity_hash(hash.clone())
             .source_id(source_id)
             .custom_type("my_custom_evidence")
             .build()
@@ -439,7 +439,7 @@ mod tests {
     #[test]
     fn test_evidence_serialization() {
         let source_id = SourceId::new();
-        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64));
+        let hash = IntegrityHash::new(HashAlgorithm::Sha256, "a".repeat(64)).unwrap();
 
         let evidence = EvidenceReference::builder()
             .evidence_type(EvidenceType::File)
@@ -464,11 +464,11 @@ mod tests {
 
     #[test]
     fn test_evidence_type_from_str() {
-        assert_eq!(EvidenceType::from("file").unwrap(), EvidenceType::File);
+        assert_eq!(EvidenceType::from_str("file").unwrap(), EvidenceType::File);
         assert_eq!(
-            EvidenceType::from("disk_image").unwrap(),
+            EvidenceType::from_str("disk_image").unwrap(),
             EvidenceType::DiskImage
         );
-        assert!(EvidenceType::from("unknown").is_err());
+        assert!(EvidenceType::from_str("unknown").is_err());
     }
 }

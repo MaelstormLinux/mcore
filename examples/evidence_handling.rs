@@ -4,8 +4,8 @@
 //! and verifying file integrity.
 
 use mcore::{
-    Attribute, AttributeValue, Error, EvidenceBuilder, EvidenceReference, EvidenceType,
-    HashAlgorithm, IntegrityHash, Result, Source, SourceType, Timestamp,
+    Attribute, AttributeValue, EvidenceReference, EvidenceType,
+    HashAlgorithm, IntegrityHash, Result, Source, SourceType,
 };
 use std::io::Write;
 use tempfile::NamedTempFile;
@@ -49,7 +49,7 @@ fn main() -> Result<()> {
         .original_filename("suspicious_document.pdf")
         .size_bytes(temp_file.as_file().metadata()?.len())
         .integrity_hash(hash)
-        .source_id(source.id())
+        .source_id(*source.id())
         .media_type("application/pdf")
         .description("Suspected malicious document collected from endpoint")
         .storage_path(temp_file.path().to_path_buf())
@@ -90,7 +90,7 @@ fn main() -> Result<()> {
         .original_filename("suspicious_document.pdf")
         .size_bytes(temp_file.as_file().metadata()?.len())
         .integrity_hash(wrong_hash)
-        .source_id(source.id())
+        .source_id(*source.id())
         .build()?;
 
     let verified = wrong_evidence.verify_file(temp_file.path())?;
@@ -106,7 +106,7 @@ fn main() -> Result<()> {
     println!("   Hash: {}", mem_hash.to_hex());
 
     // Verify the in-memory hash
-    let verified = mcore::evidence::integrity::verify_integrity(
+    let _verified = mcore::evidence::integrity::verify_integrity(
         tempfile::NamedTempFile::new()?.path(), // This won't match
         &mem_hash,
     )?;

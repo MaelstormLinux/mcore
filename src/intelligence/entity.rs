@@ -374,6 +374,7 @@ impl EntityBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::intelligence::attribute::AttributeValue;
     use crate::types::identifiers::SourceId;
     use std::str::FromStr;
 
@@ -494,16 +495,16 @@ mod tests {
 
     #[test]
     fn test_entity_type_from_str() {
-        assert_eq!(EntityType::from("domain").unwrap(), EntityType::Domain);
+        assert_eq!(EntityType::from_str("domain").unwrap(), EntityType::Domain);
         assert_eq!(
-            EntityType::from("ip_address").unwrap(),
+            EntityType::from_str("ip_address").unwrap(),
             EntityType::IpAddress
         );
-        assert_eq!(EntityType::from("ip").unwrap(), EntityType::IpAddress);
+        assert_eq!(EntityType::from_str("ip").unwrap(), EntityType::IpAddress);
         assert_eq!(
-            EntityType::from("org").unwrap(),
+            EntityType::from_str("org").unwrap(),
             EntityType::Organization
         );
-        assert!(EntityType::from("unknown").is_err());
+        assert!(EntityType::from_str("unknown").is_err());
     }
 }

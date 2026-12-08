@@ -389,7 +389,8 @@ impl SourceBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::types::identifiers::SourceId;
+    use crate::intelligence::attribute::AttributeValue;
+    
     use std::str::FromStr;
 
     #[test]
@@ -503,12 +504,12 @@ mod tests {
 
     #[test]
     fn test_source_type_from_str() {
-        assert_eq!(SourceType::from("web").unwrap(), SourceType::Web);
+        assert_eq!(SourceType::from_str("web").unwrap(), SourceType::Web);
         assert_eq!(
-            SourceType::from("document").unwrap(),
+            SourceType::from_str("document").unwrap(),
             SourceType::Document
         );
-        assert!(SourceType::from("unknown").is_err());
+        assert!(SourceType::from_str("unknown").is_err());
     }
 
     #[test]

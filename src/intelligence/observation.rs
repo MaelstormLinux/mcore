@@ -369,6 +369,13 @@ impl ObservationBuilder {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::str::FromStr;
+    use crate::provenance::confidence::{Confidence, ConfidenceLevel};
+    use crate::types::identifiers::{EntityId, SourceId};
+
     #[test]
     fn test_observation_builder() {
         let entity_id = EntityId::new();
@@ -520,13 +527,13 @@ impl ObservationBuilder {
     #[test]
     fn test_observation_type_from_str() {
         assert_eq!(
-            ObservationType::from("dns_resolution").unwrap(),
+            ObservationType::from_str("dns_resolution").unwrap(),
             ObservationType::DnsResolution
         );
         assert_eq!(
-            ObservationType::from("whois_record").unwrap(),
+            ObservationType::from_str("whois_record").unwrap(),
             ObservationType::WhoisRecord
         );
-        assert!(ObservationType::from("unknown").is_err());
+        assert!(ObservationType::from_str("unknown").is_err());
     }
 }

@@ -113,8 +113,8 @@ pub struct IntegrityHash {
 }
 
 mod hex_serde {
-    use super::*;
-    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    
+    use serde::{Deserialize, Deserializer, Serializer};
 
     pub fn serialize<S>(bytes: &[u8], serializer: S) -> std::result::Result<S::Ok, S::Error>
     where
@@ -268,6 +268,7 @@ mod tests {
         assert!(result.is_err());
     }
 
+    #[test]
     fn test_integrity_hash_invalid_hex() {
         let result = IntegrityHash::new(HashAlgorithm::Sha256, "g".repeat(64));
         assert!(result.is_err());
@@ -307,8 +308,8 @@ mod tests {
 
     #[test]
     fn test_integrity_hash_from_str() {
-        let hash = IntegrityHash::from("sha256:").unwrap_err(); // empty hex
-        let hash = IntegrityHash::from("sha256:".to_owned() + &"a".repeat(64)).unwrap();
+        let _hash = IntegrityHash::from_str("sha256:").unwrap_err(); // empty hex
+        let hash = IntegrityHash::from_str(&format!("sha256:{}", "a".repeat(64))).unwrap();
         assert_eq!(hash.algorithm(), HashAlgorithm::Sha256);
     }
 
@@ -360,13 +361,13 @@ mod tests {
     #[test]
     fn test_hash_algorithm_from_str() {
         assert_eq!(
-            HashAlgorithm::from("sha256").unwrap(),
+            HashAlgorithm::from_str("sha256").unwrap(),
             HashAlgorithm::Sha256
         );
         assert_eq!(
-            HashAlgorithm::from("sha512").unwrap(),
+            HashAlgorithm::from_str("sha512").unwrap(),
             HashAlgorithm::Sha512
         );
-        assert!(HashAlgorithm::from("md5").is_err());
+        assert!(HashAlgorithm::from_str("md5").is_err());
     }
 }

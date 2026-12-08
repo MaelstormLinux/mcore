@@ -385,7 +385,8 @@ impl CollectionBuilder {
 mod tests {
     use super::*;
     use crate::intelligence::attribute::AttributeValue;
-    use crate::types::identifiers::{CollectionId, SourceId};
+    use crate::types::identifiers::SourceId;
+    use std::str::FromStr;
 
     #[test]
     fn test_collection_builder() {
