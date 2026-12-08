@@ -390,7 +390,7 @@ impl SourceBuilder {
 mod tests {
     use super::*;
     use crate::intelligence::attribute::AttributeValue;
-    
+
     use std::str::FromStr;
 
     #[test]

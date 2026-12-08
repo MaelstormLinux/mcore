@@ -113,7 +113,7 @@ pub struct IntegrityHash {
 }
 
 mod hex_serde {
-    
+
     use serde::{Deserialize, Deserializer, Serializer};
 
     pub fn serialize<S>(bytes: &[u8], serializer: S) -> std::result::Result<S::Ok, S::Error>

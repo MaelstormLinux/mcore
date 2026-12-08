@@ -434,8 +434,8 @@ mod tests {
         let v = AttributeValue::integer(42);
         assert_eq!(v.as_integer(), Some(42));
 
-        let v = AttributeValue::float(3.14);
-        assert_eq!(v.as_float(), Some(3.14));
+        let v = AttributeValue::float(3.5);
+        assert_eq!(v.as_float(), Some(3.5));
 
         let v = AttributeValue::boolean(true);
         assert_eq!(v.as_boolean(), Some(true));
@@ -460,8 +460,8 @@ mod tests {
         let v: AttributeValue = 42i64.into();
         assert_eq!(v, AttributeValue::integer(42));
 
-        let v: AttributeValue = 3.14f64.into();
-        assert_eq!(v, AttributeValue::float(3.14));
+        let v: AttributeValue = 3.5f64.into();
+        assert_eq!(v, AttributeValue::float(3.5));
 
         let v: AttributeValue = true.into();
         assert_eq!(v, AttributeValue::boolean(true));

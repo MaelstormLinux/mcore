@@ -4,10 +4,9 @@
 //! intelligence utility that creates entities, relationships, and observations.
 
 use mcore::{
-    Attribute, AttributeValue, Collection, CollectionMethod, Confidence, ConfidenceLevel, Entity, EntityType, Error, Observation,
-    ObservationType, Relationship, RelationshipType, Result,
-    Source, SourceReliability, SourceType, normalize_domain,
-    validate_entity, validate_source,
+    Attribute, AttributeValue, Collection, CollectionMethod, Confidence, ConfidenceLevel, Entity,
+    EntityType, Error, Observation, ObservationType, Relationship, RelationshipType, Result,
+    Source, SourceReliability, SourceType, normalize_domain, validate_entity, validate_source,
 };
 
 fn main() -> Result<()> {

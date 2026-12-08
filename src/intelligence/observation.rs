@@ -372,9 +372,9 @@ impl ObservationBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::str::FromStr;
     use crate::provenance::confidence::{Confidence, ConfidenceLevel};
     use crate::types::identifiers::{EntityId, SourceId};
+    use std::str::FromStr;
 
     #[test]
     fn test_observation_builder() {

@@ -384,7 +384,7 @@ mod tests {
 
         // Empty name
         let mut entity = entity.clone();
-        entity.name = "".to_string();
+        entity.name = String::new();
         assert!(validate_entity(&entity).is_err());
     }
 

@@ -17,21 +17,15 @@
 //! # Example
 //!
 //! ```rust
-//! use mcore::{
-//!     Entity,
-//!     EntityType,
-//!     Source,
-//!     Observation,
-//!     Identifier,
-//! };
+//! use mcore::{Entity, EntityType, Source};
 //!
 //! fn main() -> Result<(), Box<dyn std::error::Error>> {
-//!     let source = Source::new("https://example.org".to_string())?;
+//!     let source = Source::new("https://example.org")?;
 //!
 //!     let entity = Entity::builder()
 //!         .entity_type(EntityType::Domain)
 //!         .name("example.org")
-//!         .source(source.id())
+//!         .source(*source.id())
 //!         .build()?;
 //!
 //!     println!("Created entity: {:#?}", entity);

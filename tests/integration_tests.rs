@@ -3,11 +3,12 @@
 //! Tests demonstrating multiple utilities sharing the same data models.
 
 use mcore::{
-    Attribute, AttributeValue, Collection, CollectionMethod, Confidence, ConfidenceLevel, Entity, EntityId, EntityType,
-    EvidenceId, EvidenceReference, EvidenceType, HashAlgorithm, IntegrityHash, InvestigationId,
-    Observation, ObservationId, ObservationType, Relationship, RelationshipId, RelationshipType, SchemaVersion, Source, SourceId,
-    SourceType, Timestamp, normalize_domain, normalize_email, validate_entity,
-    validate_identifier, validate_source, validate_url,
+    Attribute, AttributeValue, Collection, CollectionMethod, Confidence, ConfidenceLevel, Entity,
+    EntityId, EntityType, EvidenceId, EvidenceReference, EvidenceType, HashAlgorithm,
+    IntegrityHash, InvestigationId, Observation, ObservationId, ObservationType, Relationship,
+    RelationshipId, RelationshipType, SchemaVersion, Source, SourceId, SourceType, Timestamp,
+    normalize_domain, normalize_email, validate_entity, validate_identifier, validate_source,
+    validate_url,
 };
 use std::io::Write;
 
@@ -412,7 +413,7 @@ fn test_attribute_value_types() {
     let attrs = vec![
         Attribute::new("string_attr", AttributeValue::String("value".to_string())),
         Attribute::new("int_attr", AttributeValue::Integer(42)),
-        Attribute::new("float_attr", AttributeValue::Float(3.14)),
+        Attribute::new("float_attr", AttributeValue::Float(3.5)),
         Attribute::new("bool_attr", AttributeValue::Boolean(true)),
         Attribute::new(
             "array_attr",

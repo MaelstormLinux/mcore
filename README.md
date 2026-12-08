@@ -120,7 +120,7 @@ cargo run --example basic_usage
 ### Strongly-Typed Identifiers
 Type-safe UUID v7 (timestamp-ordered) identifiers with prefixes preventing mix-ups:
 
-```rust
+```text
 let entity_id = EntityId::new();           // ent_018f2e3a-...
 let relationship_id = RelationshipId::new(); // rel_018f2e3a-...
 let observation_id = ObservationId::new();   // obs_018f2e3a-...
@@ -141,7 +141,7 @@ Rich, extensible data structures with builder patterns:
 ### Provenance System
 Three-layer origin tracking:
 
-```
+```text
 Source (where) → Collection (how) → Confidence (how credible)
 ```
 
@@ -152,7 +152,7 @@ Source (where) → Collection (how) → Confidence (how credible)
 ### Evidence Integrity
 Cryptographic hashing with file verification:
 
-```rust
+```text
 let hash = compute_hash(&path, HashAlgorithm::Sha256)?;
 let evidence = EvidenceReference::builder()
     .evidence_type(EvidenceType::File)
@@ -169,7 +169,7 @@ let verified = evidence.verify_file(&path)?;
 ### Schema Versioning & Compatibility
 Explicit SemVer with automated compatibility checking:
 
-```rust
+```text
 let compat = registry.check_compatibility("entity", &data_version, &expected_version);
 if !compat.is_compatible() {
     // Migration required
@@ -179,7 +179,7 @@ if !compat.is_compatible() {
 ### Validation & Normalization
 Reusable primitives that preserve original values:
 
-```rust
+```text
 validate_entity(&entity)?;
 validate_url("https://example.org")?;
 
@@ -190,7 +190,7 @@ let norm = normalize_domain("  EXAMPLE.ORG.  ");
 
 ## Architecture
 
-```
+```text
 mcore/
 ├── error.rs              # Unified error handling
 ├── types/                # Foundational type system

@@ -306,7 +306,7 @@ mod tests {
         );
         assert!(compat.is_compatible());
         assert!(!compat.migration_required);
-        assert!(compat.breaking_changes.is_empty());
+        assert_eq!(compat.breaking_changes, Vec::<String>::new());
 
         let compat = SchemaCompatibility::check(
             SchemaVersion::parse("1.0.0").unwrap(),
@@ -314,7 +314,7 @@ mod tests {
         );
         assert!(!compat.is_compatible());
         assert!(compat.migration_required);
-        assert!(!compat.breaking_changes.is_empty());
+        assert_ne!(compat.breaking_changes, Vec::<String>::new());
     }
 
     #[test]

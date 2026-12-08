@@ -4,8 +4,8 @@
 //! and verifying file integrity.
 
 use mcore::{
-    Attribute, AttributeValue, EvidenceReference, EvidenceType,
-    HashAlgorithm, IntegrityHash, Result, Source, SourceType,
+    Attribute, AttributeValue, EvidenceReference, EvidenceType, HashAlgorithm, IntegrityHash,
+    Result, Source, SourceType,
 };
 use std::io::Write;
 use tempfile::NamedTempFile;
