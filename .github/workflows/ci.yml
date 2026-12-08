@@ -53,6 +53,8 @@ jobs:
         uses: Swatinem/rust-cache@v2
       - name: Build docs
         run: cargo doc --all-features --no-deps
+      - name: Install nightly toolchain for rdme intralinks
+        run: rustup toolchain install nightly-2026-08-05
       - name: Check README examples
         run: |
           cargo install cargo-rdme --locked
