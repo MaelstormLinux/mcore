@@ -215,7 +215,7 @@ impl SchemaRegistry {
     /// Check compatibility between two schema versions.
     pub fn check_compatibility(
         &self,
-        name: &str,
+        _name: &str,
         data_version: &SchemaVersion,
         expected_version: &SchemaVersion,
     ) -> TypeSchemaCompatibility {

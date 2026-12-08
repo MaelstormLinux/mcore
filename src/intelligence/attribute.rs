@@ -4,7 +4,7 @@
 //! relationships, and observations.
 
 use crate::error::{Error, Result};
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde::{Deserialize, Serialize};
 use std::fmt;
 
 /// Attribute value types.
@@ -137,8 +137,7 @@ impl AttributeValue {
             Self::String(s) => serde_json::Value::String(s.clone()),
             Self::Integer(i) => serde_json::Value::Number((*i).into()),
             Self::Float(f) => serde_json::Number::from_f64(*f)
-                .map(serde_json::Value::Number)
-                .unwrap_or(serde_json::Value::Null),
+                .map_or(serde_json::Value::Null, serde_json::Value::Number),
             Self::Boolean(b) => serde_json::Value::Bool(*b),
             Self::Array(arr) => serde_json::Value::Array(arr.iter().map(|v| v.to_json()).collect()),
             Self::Object(obj) => serde_json::Value::Object(
@@ -203,7 +202,7 @@ impl From<i64> for AttributeValue {
 
 impl From<i32> for AttributeValue {
     fn from(i: i32) -> Self {
-        Self::Integer(i as i64)
+        Self::Integer(i64::from(i))
     }
 }
 
@@ -215,7 +214,7 @@ impl From<f64> for AttributeValue {
 
 impl From<f32> for AttributeValue {
     fn from(f: f32) -> Self {
-        Self::Float(f as f64)
+        Self::Float(f64::from(f))
     }
 }
 

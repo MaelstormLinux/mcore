@@ -3,15 +3,13 @@
 //! Provides validation functions for identifiers, URLs, timestamps,
 //! entities, and other data structures.
 
-use crate::error::{Error, Result};
 use crate::intelligence::entity::{Entity, EntityType};
 use crate::provenance::source::Source;
 use crate::types::identifiers::{
-    EntityId, EvidenceId, IdentifierError, IdentifierPrefix, InvestigationId, ObservationId,
-    RelationshipId, SourceId,
+    EntityId, EvidenceId, IdentifierPrefix, InvestigationId, ObservationId, RelationshipId,
+    SourceId,
 };
 use crate::types::timestamps::Timestamp;
-use std::fmt;
 use std::str::FromStr;
 
 /// Validation error with context.
@@ -368,7 +366,7 @@ mod tests {
 
     #[test]
     fn test_validate_timestamp() {
-        let ts = Timestamp::from_unix(1609459200);
+        let ts = Timestamp::from_unix(1_609_459_200);
         assert!(validate_timestamp(&ts.to_rfc3339()).is_ok());
 
         assert!(validate_timestamp("").is_err());

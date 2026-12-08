@@ -3,8 +3,8 @@
 //! Evidence references track files and artifacts with integrity metadata.
 
 use crate::error::{Error, Result};
-use crate::evidence::integrity::{HashAlgorithm, IntegrityHash};
-use crate::intelligence::attribute::{Attribute, AttributeValue};
+use crate::evidence::integrity::IntegrityHash;
+use crate::intelligence::attribute::Attribute;
 use crate::types::identifiers::EvidenceId;
 use crate::types::timestamps::Timestamp;
 use crate::types::version::{SchemaVersion, Versioned};
@@ -363,8 +363,8 @@ impl EvidenceBuilder {
 mod tests {
     use super::*;
     use crate::evidence::integrity::{HashAlgorithm, IntegrityHash};
-    use crate::intelligence::attribute::AttributeValue;
     use crate::types::identifiers::SourceId;
+    use std::str::FromStr;
 
     #[test]
     fn test_evidence_builder() {
@@ -464,11 +464,11 @@ mod tests {
 
     #[test]
     fn test_evidence_type_from_str() {
-        assert_eq!(EvidenceType::from_str("file").unwrap(), EvidenceType::File);
+        assert_eq!(EvidenceType::from("file").unwrap(), EvidenceType::File);
         assert_eq!(
-            EvidenceType::from_str("disk_image").unwrap(),
+            EvidenceType::from("disk_image").unwrap(),
             EvidenceType::DiskImage
         );
-        assert!(EvidenceType::from_str("unknown").is_err());
+        assert!(EvidenceType::from("unknown").is_err());
     }
 }

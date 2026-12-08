@@ -41,7 +41,7 @@ impl ConfidenceLevel {
     /// Get the midpoint score for this level.
     pub fn midpoint_score(&self) -> f64 {
         let (min, max) = self.score_range();
-        (min + max) / 2.0
+        f64::midpoint(min, max)
     }
 
     /// Create a confidence level from a numeric score (0.0-1.0).
@@ -291,6 +291,7 @@ impl ConfidenceBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::str::FromStr;
 
     #[test]
     fn test_confidence_level_score_range() {

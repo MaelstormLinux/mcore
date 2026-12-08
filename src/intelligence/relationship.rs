@@ -3,7 +3,7 @@
 //! Relationships represent connections between entities in the intelligence graph.
 
 use crate::error::{Error, Result};
-use crate::intelligence::attribute::{Attribute, AttributeValue};
+use crate::intelligence::attribute::Attribute;
 use crate::types::identifiers::{EntityId, RelationshipId, SourceId};
 use crate::types::timestamps::Timestamp;
 use crate::types::version::{SchemaVersion, Versioned};
@@ -256,24 +256,24 @@ impl Relationship {
     pub fn reverse_type(&self) -> Option<RelationshipType> {
         match self.relationship_type {
             RelationshipType::ResolvesTo => Some(RelationshipType::ResolvesTo),
-            RelationshipType::SubdomainOf => None,
-            RelationshipType::BelongsToAsn => None,
-            RelationshipType::SentFromDomain => None,
-            RelationshipType::SentFromIp => None,
-            RelationshipType::WorksFor => None,
-            RelationshipType::MemberOf => None,
-            RelationshipType::LocatedAt => None,
-            RelationshipType::Hosts => None,
-            RelationshipType::RunsService => None,
+            RelationshipType::SubdomainOf
+            | RelationshipType::BelongsToAsn
+            | RelationshipType::SentFromDomain
+            | RelationshipType::SentFromIp
+            | RelationshipType::WorksFor
+            | RelationshipType::MemberOf
+            | RelationshipType::LocatedAt
+            | RelationshipType::Hosts
+            | RelationshipType::RunsService
+            | RelationshipType::Affects
+            | RelationshipType::UsesInfrastructure
+            | RelationshipType::ConductsCampaign
+            | RelationshipType::Targets
+            | RelationshipType::Custom => None,
             RelationshipType::IssuedFor => Some(RelationshipType::IssuedBy),
             RelationshipType::IssuedBy => Some(RelationshipType::IssuedFor),
-            RelationshipType::Affects => None,
             RelationshipType::CommunicatesWith => Some(RelationshipType::CommunicatesWith),
-            RelationshipType::UsesInfrastructure => None,
-            RelationshipType::ConductsCampaign => None,
-            RelationshipType::Targets => None,
             RelationshipType::RelatedTo => Some(RelationshipType::RelatedTo),
-            RelationshipType::Custom => None,
         }
     }
 }
@@ -452,6 +452,7 @@ impl RelationshipBuilder {
 mod tests {
     use super::*;
     use crate::types::identifiers::{EntityId, ObservationId, SourceId};
+    use std::str::FromStr;
 
     #[test]
     fn test_relationship_builder() {
@@ -638,13 +639,13 @@ mod tests {
     #[test]
     fn test_relationship_type_from_str() {
         assert_eq!(
-            RelationshipType::from_str("resolves_to").unwrap(),
+            RelationshipType::from("resolves_to").unwrap(),
             RelationshipType::ResolvesTo
         );
         assert_eq!(
-            RelationshipType::from_str("works_for").unwrap(),
+            RelationshipType::from("works_for").unwrap(),
             RelationshipType::WorksFor
         );
-        assert!(RelationshipType::from_str("unknown").is_err());
+        assert!(RelationshipType::from("unknown").is_err());
     }
 }

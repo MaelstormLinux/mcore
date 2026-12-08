@@ -4,7 +4,7 @@
 //! about entities, with provenance and optional confidence assessments.
 
 use crate::error::{Error, Result};
-use crate::intelligence::attribute::{Attribute, AttributeValue};
+use crate::intelligence::attribute::Attribute;
 use crate::provenance::confidence::{Confidence, ConfidenceLevel};
 use crate::types::identifiers::{EntityId, ObservationId, SourceId};
 use crate::types::timestamps::Timestamp;
@@ -369,12 +369,6 @@ impl ObservationBuilder {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::provenance::confidence::{Confidence, ConfidenceBuilder, ConfidenceLevel};
-    use crate::types::identifiers::{EntityId, SourceId};
-
     #[test]
     fn test_observation_builder() {
         let entity_id = EntityId::new();
@@ -384,6 +378,7 @@ mod tests {
             .observation_type(ObservationType::DnsResolution)
             .subject_entity_id(entity_id)
             .observed_value(serde_json::json!({"ip": "192.0.2.1"}))
+            .unwrap()
             .source_id(source_id)
             .build()
             .unwrap();
@@ -405,6 +400,7 @@ mod tests {
         let result = Observation::builder()
             .subject_entity_id(entity_id)
             .observed_value(serde_json::json!({}))
+            .unwrap()
             .source_id(source_id)
             .build();
         assert!(result.is_err());
@@ -412,6 +408,7 @@ mod tests {
         let result = Observation::builder()
             .observation_type(ObservationType::DnsResolution)
             .observed_value(serde_json::json!({}))
+            .unwrap()
             .source_id(source_id)
             .build();
         assert!(result.is_err());
@@ -427,6 +424,7 @@ mod tests {
             .observation_type(ObservationType::DnsResolution)
             .subject_entity_id(entity_id)
             .observed_value(serde_json::json!({}))
+            .unwrap()
             .build();
         assert!(result.is_err());
     }
@@ -440,6 +438,7 @@ mod tests {
             .observation_type(ObservationType::Custom)
             .subject_entity_id(entity_id)
             .observed_value(serde_json::json!({}))
+            .unwrap()
             .source_id(source_id)
             .build();
         assert!(result.is_err());
@@ -448,6 +447,7 @@ mod tests {
             .observation_type(ObservationType::Custom)
             .subject_entity_id(entity_id)
             .observed_value(serde_json::json!({}))
+            .unwrap()
             .source_id(source_id)
             .custom_type("my_custom_obs")
             .build()
@@ -469,6 +469,7 @@ mod tests {
             .observation_type(ObservationType::DnsResolution)
             .subject_entity_id(entity_id)
             .observed_value(serde_json::json!({"ip": "192.0.2.1"}))
+            .unwrap()
             .source_id(source_id)
             .confidence(confidence)
             .build()
@@ -480,11 +481,12 @@ mod tests {
 
     #[test]
     fn test_observation_attributes() {
-        let attr = Attribute::new("resolver", AttributeValue::String("8.8.8.8".to_string()));
+        let attr = Attribute::new("resolver", "8.8.8.8");
         let observation = Observation::builder()
             .observation_type(ObservationType::DnsResolution)
             .subject_entity_id(EntityId::new())
             .observed_value(serde_json::json!({"ip": "192.0.2.1"}))
+            .unwrap()
             .source_id(SourceId::new())
             .attribute(attr.clone())
             .build()
@@ -499,6 +501,7 @@ mod tests {
             .observation_type(ObservationType::DnsResolution)
             .subject_entity_id(EntityId::new())
             .observed_value(serde_json::json!({"ip": "192.0.2.1"}))
+            .unwrap()
             .source_id(SourceId::new())
             .build()
             .unwrap();
@@ -517,13 +520,13 @@ mod tests {
     #[test]
     fn test_observation_type_from_str() {
         assert_eq!(
-            ObservationType::from_str("dns_resolution").unwrap(),
+            ObservationType::from("dns_resolution").unwrap(),
             ObservationType::DnsResolution
         );
         assert_eq!(
-            ObservationType::from_str("whois_record").unwrap(),
+            ObservationType::from("whois_record").unwrap(),
             ObservationType::WhoisRecord
         );
-        assert!(ObservationType::from_str("unknown").is_err());
+        assert!(ObservationType::from("unknown").is_err());
     }
 }

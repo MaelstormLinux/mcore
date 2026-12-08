@@ -4,8 +4,8 @@
 //! human analysts, tools, and other data providers.
 
 use crate::error::{Error, Result};
-use crate::intelligence::attribute::{Attribute, AttributeValue};
-use crate::types::identifiers::{SourceId, SourceId as SourceIdType};
+use crate::intelligence::attribute::Attribute;
+use crate::types::identifiers::SourceId;
 use crate::types::timestamps::Timestamp;
 use crate::types::version::{SchemaVersion, Versioned};
 use indexmap::IndexMap;
@@ -390,6 +390,7 @@ impl SourceBuilder {
 mod tests {
     use super::*;
     use crate::types::identifiers::SourceId;
+    use std::str::FromStr;
 
     #[test]
     fn test_source_builder() {
@@ -502,12 +503,12 @@ mod tests {
 
     #[test]
     fn test_source_type_from_str() {
-        assert_eq!(SourceType::from_str("web").unwrap(), SourceType::Web);
+        assert_eq!(SourceType::from("web").unwrap(), SourceType::Web);
         assert_eq!(
-            SourceType::from_str("document").unwrap(),
+            SourceType::from("document").unwrap(),
             SourceType::Document
         );
-        assert!(SourceType::from_str("unknown").is_err());
+        assert!(SourceType::from("unknown").is_err());
     }
 
     #[test]

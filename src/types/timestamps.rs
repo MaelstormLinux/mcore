@@ -5,11 +5,11 @@
 
 use crate::error::{Error, Result};
 use chrono::{DateTime, TimeZone, Utc};
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::ops::{Add, Sub};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
-use time::{OffsetDateTime, format_description::well_known::Rfc3339};
+use time::OffsetDateTime;
 
 /// High-precision timestamp with nanosecond resolution.
 ///
@@ -272,20 +272,20 @@ mod tests {
 
     #[test]
     fn test_timestamp_from_unix() {
-        let ts = Timestamp::from_unix(1609459200); // 2021-01-01 00:00:00 UTC
-        assert_eq!(ts.as_unix(), 1609459200);
+        let ts = Timestamp::from_unix(1_609_459_200); // 2021-01-01 00:00:00 UTC
+        assert_eq!(ts.as_unix(), 1_609_459_200);
     }
 
     #[test]
     fn test_timestamp_from_unix_nanos() {
-        let ts = Timestamp::from_unix_nanos(1609459200, 123_456_789);
-        assert_eq!(ts.as_unix(), 1609459200);
+        let ts = Timestamp::from_unix_nanos(1_609_459_200, 123_456_789);
+        assert_eq!(ts.as_unix(), 1_609_459_200);
         assert_eq!(ts.as_nanos(), 123_456_789);
     }
 
     #[test]
     fn test_timestamp_rfc3339() {
-        let ts = Timestamp::from_unix(1609459200);
+        let ts = Timestamp::from_unix(1_609_459_200);
         let s = ts.to_rfc3339();
         assert!(s.starts_with("2021-01-01"));
         let parsed = Timestamp::from_rfc3339(&s).unwrap();
@@ -370,7 +370,7 @@ mod tests {
 
     #[test]
     fn test_timestamp_serialization() {
-        let ts = Timestamp::from_unix(1609459200);
+        let ts = Timestamp::from_unix(1_609_459_200);
         let json = serde_json::to_string(&ts).unwrap();
         assert!(json.contains("2021-01-01"));
         let deserialized: Timestamp = serde_json::from_str(&json).unwrap();

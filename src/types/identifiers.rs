@@ -154,49 +154,42 @@ macro_rules! define_identifier {
     };
 }
 
-/// Entity identifier.
 define_identifier!(
     EntityId,
     "ent_",
     "Unique identifier for an intelligence entity."
 );
 
-/// Relationship identifier.
 define_identifier!(
     RelationshipId,
     "rel_",
     "Unique identifier for a relationship between entities."
 );
 
-/// Observation identifier.
 define_identifier!(
     ObservationId,
     "obs_",
     "Unique identifier for an observation."
 );
 
-/// Source identifier.
 define_identifier!(
     SourceId,
     "src_",
     "Unique identifier for an information source."
 );
 
-/// Evidence identifier.
 define_identifier!(
     EvidenceId,
     "evd_",
     "Unique identifier for an evidence record."
 );
 
-/// Investigation identifier.
 define_identifier!(
     InvestigationId,
     "inv_",
     "Unique identifier for an investigation workspace."
 );
 
-/// Collection identifier.
 define_identifier!(
     CollectionId,
     "col_",

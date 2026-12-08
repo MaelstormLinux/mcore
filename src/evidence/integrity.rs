@@ -3,7 +3,7 @@
 //! Provides cryptographic hashing and file integrity verification.
 
 use crate::error::{Error, Result};
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256, Sha512};
 use std::fmt;
 use std::fs::File;
@@ -69,7 +69,7 @@ impl std::str::FromStr for HashAlgorithm {
 }
 
 /// Trait for hash computation.
-trait Hasher {
+pub trait Hasher {
     fn update(&mut self, data: &[u8]);
     fn finalize(self: Box<Self>) -> Vec<u8>;
 }
@@ -241,6 +241,7 @@ pub fn hash_bytes(data: &[u8], algorithm: HashAlgorithm) -> IntegrityHash {
 mod tests {
     use super::*;
     use std::io::Write;
+    use std::str::FromStr;
     use tempfile::NamedTempFile;
 
     #[test]
@@ -306,8 +307,8 @@ mod tests {
 
     #[test]
     fn test_integrity_hash_from_str() {
-        let hash = IntegrityHash::from_str("sha256:").unwrap_err(); // empty hex
-        let hash = IntegrityHash::from_str("sha256:" + &"a".repeat(64)).unwrap();
+        let hash = IntegrityHash::from("sha256:").unwrap_err(); // empty hex
+        let hash = IntegrityHash::from("sha256:".to_owned() + &"a".repeat(64)).unwrap();
         assert_eq!(hash.algorithm(), HashAlgorithm::Sha256);
     }
 
@@ -359,13 +360,13 @@ mod tests {
     #[test]
     fn test_hash_algorithm_from_str() {
         assert_eq!(
-            HashAlgorithm::from_str("sha256").unwrap(),
+            HashAlgorithm::from("sha256").unwrap(),
             HashAlgorithm::Sha256
         );
         assert_eq!(
-            HashAlgorithm::from_str("sha512").unwrap(),
+            HashAlgorithm::from("sha512").unwrap(),
             HashAlgorithm::Sha512
         );
-        assert!(HashAlgorithm::from_str("md5").is_err());
+        assert!(HashAlgorithm::from("md5").is_err());
     }
 }
