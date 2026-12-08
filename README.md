@@ -37,4 +37,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 <!-- cargo-rdme end -->
 
-cool kde plasma btw
+---
+Made with <3 by the Maelstorm Community
