@@ -1,6 +1,6 @@
 # Contributing to mcore
 
-Thank you for your interest in contributing to Maemstorm Core! This document outlines the process and guidelines for contributing.
+Thank you for your interest in contributing to Maelstorm Core! This document outlines the process and guidelines for contributing.
 
 ## Table of Contents
 
@@ -28,7 +28,7 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 
 ```bash
 # Clone the repository
-git clone https://github.com/maelstorm/mcore.git
+git clone https://github.com/MaelstormLinux/mcore.git
 cd mcore
 
 # Install development tools
@@ -96,8 +96,8 @@ test(evidence): add property-based tests for hashing
 3. **Prefer `Result<T, Error>`** over `Option<T>` for fallible operations
 4. **Use `#[must_use]`** for builder methods and constructors
 5. **Keep functions small** — Prefer composition over large functions
-5. **Document public APIs** — Every public type, function, and method needs docs
-6. **Use `const` where possible** — For compile-time constants and methods
+6. **Document public APIs** — Every public type, function, and method needs docs
+7. **Use `const` where possible** — For compile-time constants and methods
 
 ### Architecture Rules
 
@@ -258,6 +258,6 @@ See [CHANGELOG.md](CHANGELOG.md) for the format. Each entry should reference the
 
 - **GitHub Discussions** — For design questions and RFCs
 - **GitHub Issues** — For bugs and feature requests
-- **Discord** — [Maemstorm Community](https://discord.gg/maelstorm) (if available)
+- **Discord** — [Maelstorm Community](https://discord.gg/maelstorm) (if available)
 
-Thank you for contributing to Maemstorm Core!
+Thank you for contributing to Maelstorm Core!
