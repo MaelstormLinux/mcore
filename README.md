@@ -1,6 +1,6 @@
 <!-- cargo-rdme start -->
 
-Maemstorm Core (mcore) - Foundational shared library for the Maemstorm intelligence ecosystem.
+Maelstorm Core (mcore) - Foundational shared library for the Maelstorm intelligence ecosystem.
 
 This crate provides the common data structures, identifiers, provenance tracking,
 evidence integrity primitives, serialization, and validation utilities used by
